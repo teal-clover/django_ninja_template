@@ -1,9 +1,11 @@
 from django.db import models
+
 from ninja_api.models.base import BaseModel
+
 
 class Customer(BaseModel):
     name = models.CharField(max_length=255)
-    email = models.EmailField(unique=True)
+    password_hash = models.CharField(max_length=255)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name

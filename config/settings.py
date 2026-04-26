@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 
-from config.env import get_settings
+from config.dotenv import get_settings
 
 settings = get_settings()
 
@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "ninja_extra",
     "ninja_api",
+    "ninja_jwt",
 ]
 
 MIDDLEWARE = [

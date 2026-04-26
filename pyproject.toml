@@ -5,12 +5,28 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "bcrypt>=5.0.0",
     "clerk-backend-api>=5.0.6",
+    "cryptography>=46.0.7",
     "django>=6.0.4",
     "django-ninja>=1.6.2",
     "django-ninja-extra>=0.31.4",
+    "django-ninja-jwt>=5.4.4",
+    "django-types>=0.24.0",
+    "doit>=0.37.0",
     "ninja-schema>=0.14.3",
+    "openai-agents>=0.14.5",
     "psycopg[binary]>=3.3.3",
     "pydantic-settings>=2.14.0",
+    "ruff>=0.15.12",
     "ty>=0.0.32",
 ]
+
+[tool.ty.rules]
+unresolved-attribute = "ignore" # bc fails for `Customer.objects`
+
+[tool.ruff]
+line-length = 99
+lint.select = ["ALL"]
+lint.ignore = ["D100", "D105", "D107", "D101", "D104", "D106", "D203", "D213", "COM812"]
+lint.exclude = ["*/migrations/*"]
